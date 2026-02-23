@@ -1,5 +1,10 @@
 import React, { useEffect, useState, useRef } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play, Sparkles } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Pause,
+  Play,
+} from "lucide-react";
 import Spotlight from "./Spotlight";
 
 const BannerSlider = ({
@@ -21,25 +26,25 @@ const BannerSlider = ({
     }, interval);
 
     return () => clearInterval(timerRef.current);
-  }, [banners, interval, paused]);
+  }, [banners.length, interval, paused]);
 
   if (!banners.length) return null;
 
   const nextSlide = () =>
-    setCurrent((prev) => (prev + 1) % banners.length);
+    setCurrent((p) => (p + 1) % banners.length);
   const prevSlide = () =>
-    setCurrent((prev) => (prev - 1 + banners.length) % banners.length);
+    setCurrent((p) => (p - 1 + banners.length) % banners.length);
 
   return (
     <>
       {/* ================= SLIDER ================= */}
       <section
         aria-label="Homepage Banner"
-        className={`relative w-full h-[60vh] min-h-[420px] group ${
-          spotlightMode === "overlay"
-            ? "overflow-visible pb-16"
-            : "overflow-hidden"
-        }`}
+        className={`
+          relative w-full group
+          h-[65vh] sm:h-[70vh] max-h-[720px] min-h-[380px]
+          ${spotlightMode === "overlay" ? "pb-24" : "overflow-hidden"}
+        `}
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
       >
@@ -56,15 +61,17 @@ const BannerSlider = ({
               alt={banner.alt}
               className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-black/40" />
+
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-black/45" />
 
             {/* Text */}
             <div className="absolute inset-0 flex items-center">
-              <div className="container max-w-3xl text-white">
-                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold">
+              <div className="container max-w-4xl px-4 text-white">
+                <h1 className="text-[1.6rem] sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
                   {banner.title}
                 </h1>
-                <p className="mt-4 text-lg md:text-xl text-gray-100">
+                <p className="mt-3 text-[0.95rem] sm:text-lg md:text-xl text-gray-100 max-w-2xl">
                   {banner.subtitle}
                 </p>
               </div>
@@ -74,46 +81,56 @@ const BannerSlider = ({
 
         {/* ================= CONTROLS ================= */}
 
-        {/* Left Arrow */}
+        {/* Left */}
         <button
           onClick={prevSlide}
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-30
-          opacity-0 group-hover:opacity-100 transition
-          bg-white/20 backdrop-blur-md hover:bg-white/30
-          p-3 rounded-full text-white"
+          aria-label="Previous slide"
+          className="
+            absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30
+            opacity-100 sm:opacity-0 sm:group-hover:opacity-100
+            bg-white/20 backdrop-blur-md hover:bg-white/30
+            p-2.5 sm:p-3 rounded-full text-white
+          "
         >
-          <ChevronLeft size={26} />
+          <ChevronLeft size={22} />
         </button>
 
-        {/* Right Arrow */}
+        {/* Right */}
         <button
           onClick={nextSlide}
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-30
-          opacity-0 group-hover:opacity-100 transition
-          bg-white/20 backdrop-blur-md hover:bg-white/30
-          p-3 rounded-full text-white"
+          aria-label="Next slide"
+          className="
+            absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30
+            opacity-100 sm:opacity-0 sm:group-hover:opacity-100
+            bg-white/20 backdrop-blur-md hover:bg-white/30
+            p-2.5 sm:p-3 rounded-full text-white
+          "
         >
-          <ChevronRight size={26} />
+          <ChevronRight size={22} />
         </button>
 
         {/* Pause / Play */}
         <button
           onClick={() => setPaused((p) => !p)}
-          className="absolute bottom-20 left-1/2 -translate-x-1/2 z-30
-          opacity-0 group-hover:opacity-100 transition
-          bg-white/20 backdrop-blur-md hover:bg-white/30
-          p-3 rounded-full text-white"
+          aria-label="Pause slideshow"
+          className="
+            absolute bottom-16 sm:bottom-20 left-1/2 -translate-x-1/2 z-30
+            opacity-100 sm:opacity-0 sm:group-hover:opacity-100
+            bg-white/20 backdrop-blur-md hover:bg-white/30
+            p-2.5 rounded-full text-white
+          "
         >
-          {paused ? <Play size={20} /> : <Pause size={20} />}
+          {paused ? <Play size={18} /> : <Pause size={18} />}
         </button>
 
         {/* Indicators */}
-        <div className="absolute bottom-6 right-6 flex gap-2 z-30">
+        <div className="absolute bottom-5 right-4 sm:right-6 flex gap-2 z-30">
           {banners.map((_, i) => (
             <button
               key={i}
+              aria-label={`Go to slide ${i + 1}`}
               onClick={() => setCurrent(i)}
-              className={`h-3 w-3 rounded-full transition ${
+              className={`h-2.5 w-2.5 rounded-full transition ${
                 i === current ? "bg-white scale-110" : "bg-white/50"
               }`}
             />
@@ -130,7 +147,9 @@ const BannerSlider = ({
 
       {/* ================= SEPARATE SPOTLIGHT ================= */}
       {spotlightMode === "separate" && spotlightProps && (
-        <Spotlight {...spotlightProps} />
+        <div className="mt-6">
+          <Spotlight {...spotlightProps} />
+        </div>
       )}
     </>
   );

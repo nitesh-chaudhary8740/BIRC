@@ -9,26 +9,26 @@ const Header = () => {
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  /* Lock body scroll when mobile menu is open */
+  /* Lock body scroll on mobile menu */
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? "hidden" : "auto";
   }, [isMobileMenuOpen]);
 
   return (
     <>
-      <header className="w-full shadow-md relative z-[1000] font-inter">
+      <header className="w-full bg-primary-brand text-white shadow-md relative z-[1000]">
 
-        {/* ================= BRANDING SECTION ================= */}
-        <div className="bg-primary-brand text-white border-b border-white/10 px-[4%] py-[2%]">
+        {/* ================= BRANDING ================= */}
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4">
 
-          {/* ================= MOBILE HEADER ================= */}
-          <div className="md:hidden space-y-4">
+          {/* ===== MOBILE ===== */}
+          <div className="flex flex-col gap-4 md:hidden">
 
-            {/* Top Bar */}
+            {/* Top Row */}
             <div className="flex items-center justify-between">
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="p-2 rounded hover:bg-white/10"
+                className="p-2 rounded-md hover:bg-white/10"
                 aria-label="Open menu"
               >
                 <Menu size={26} />
@@ -37,18 +37,17 @@ const Header = () => {
               <img
                 src={WhiteLogo}
                 alt="BRIC NABI Logo"
-                className="object-contain shrink-0"
+                // className="h-[3rem] w-auto object-contain"
               />
             </div>
 
-            {/* Title + DST Logo */}
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex-grow space-y-2">
-                <h2 className="text-[16px] font-bold uppercase leading-snug tracking-wide">
+            {/* Title + DST */}
+            <div className="flex items-start gap-3">
+              <div className="flex-1">
+                <h1 className="text-[0.95rem] font-bold leading-snug uppercase">
                   BRIC-National Agri-Food and Biomanufacturing Institute
-                </h2>
-
-                <p className="text-sm font-bold text-accent-brand">
+                </h1>
+                <p className="text-[0.8rem] font-semibold text-accent-brand mt-1">
                   (Formerly NABI & CIAB)
                 </p>
               </div>
@@ -56,60 +55,52 @@ const Header = () => {
               <img
                 src={DstLogo}
                 alt="Department of Biotechnology"
-                className="object-contain shrink-0"
+                className="h-[3.2rem] w-auto object-contain"
               />
             </div>
 
-            {/* Autonomous Line */}
-            <p className="text-[11px] italic opacity-90 border-t border-white/20 pt-3 leading-relaxed">
+            <p className="text-[0.7rem] italic opacity-90 leading-relaxed border-t border-white/20 pt-3">
               An Autonomous Institute of the Department of Biotechnology,
               Ministry of Science & Technology
             </p>
           </div>
 
-          {/* ================= DESKTOP HEADER ================= */}
-          <div className="hidden md:flex items-center justify-between gap-8">
+          {/* ===== DESKTOP ===== */}
+          <div className="hidden md:flex items-center gap-6">
 
-            {/* Left Logo */}
-            <div className="flex shrink-0">
-              <img
-                src={WhiteLogo}
-                alt="BRIC NABI Logo"
-                className="object-contain shrink-0"
-              />
-            </div>
+            {/* Logo */}
+            <img
+              src={WhiteLogo}
+              alt="BRIC NABI Logo"
+            //   className="h-[4.5rem] w-auto object-contain shrink-0"
+            />
 
             {/* Title */}
-            <div className="flex-grow px-6">
-              <h2 className="text-2xl uppercase tracking-wide leading-tight">
+            <div className="flex-1 px-4">
+              <h1 className="text-[1.4rem] lg:text-[1.6rem] uppercase leading-tight tracking-wide">
                 BRIC-National Agri-Food and Biomanufacturing Institute
-              </h2>
-
-              <div className="mt-2 space-y-1">
-                <p className="text-lg font-bold text-accent-brand">
-                  (Formerly NABI & CIAB)
-                </p>
-                <p className="text-sm italic opacity-90">
-                  An Autonomous Institute of the Department of Biotechnology
-                </p>
-              </div>
+              </h1>
+              <p className="text-[1rem] font-bold text-accent-brand mt-1">
+                (Formerly NABI & CIAB)
+              </p>
+              <p className="text-[0.85rem] italic opacity-90">
+                An Autonomous Institute of the Department of Biotechnology
+              </p>
             </div>
 
-            {/* Right DST Logo */}
-            <div className="flex justify-end border-l border-white/20 pl-8 shrink-0">
-              <img
-                src={DstLogo}
-                alt="Department of Biotechnology"
-                className="object-contain shrink-0"
-              />
-            </div>
+            {/* DST */}
+            <img
+              src={DstLogo}
+              alt="Department of Biotechnology"
+              className="h-[4.5rem] w-auto object-contain shrink-0 border-l border-white/20 pl-6"
+            />
           </div>
         </div>
 
-        {/* ================= DESKTOP NAVBAR ================= */}
+        {/* ================= DESKTOP NAV ================= */}
         <nav className="hidden md:block bg-white border-b border-gray-200">
-          <div className="max-w-[1280px] mx-auto px-8 h-[45px]">
-            <ul className="flex items-center gap-4 h-full">
+          <div className="max-w-[1440px] mx-auto px-6 h-[2.8rem]">
+            <ul className="flex items-center gap-3 h-full">
               {navMenus.map((menu, index) => (
                 <NavItem key={index} item={menu} />
               ))}
@@ -118,7 +109,7 @@ const Header = () => {
         </nav>
       </header>
 
-      {/* ================= MOBILE SLIDE MENU ================= */}
+      {/* ================= MOBILE MENU ================= */}
       {isMobileMenuOpen && (
         <MobileMenu
           menus={navMenus}
@@ -129,68 +120,38 @@ const Header = () => {
   );
 };
 
-/* ================= DESKTOP NAV ITEM ================= */
+/* ================= NAV ITEM ================= */
 
 const NavItem = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
-  const timeoutRef = useRef(null);
-
   const hasSub = item.subMenus?.length > 0;
-
-  const handleEnter = () => {
-    clearTimeout(timeoutRef.current);
-    setIsOpen(true);
-  };
-
-  const handleLeave = () => {
-    timeoutRef.current = setTimeout(() => setIsOpen(false), 150);
-  };
-
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setIsOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   return (
     <li
       ref={dropdownRef}
       className="relative h-full flex items-center"
-      onMouseEnter={hasSub ? handleEnter : undefined}
-      onMouseLeave={hasSub ? handleLeave : undefined}
+      onMouseEnter={() => hasSub && setIsOpen(true)}
+      onMouseLeave={() => hasSub && setIsOpen(false)}
     >
       <button
-        onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-1 px-2 h-full text-[12px] font-semibold uppercase tracking-widest transition-colors ${
+        className={`flex items-center gap-1 px-2 h-full text-[0.7rem] font-semibold uppercase tracking-widest transition ${
           isOpen
             ? "text-accent-brand"
             : "text-primary-brand hover:text-accent-brand"
         }`}
       >
         {item.name}
-
-        {hasSub && (
-          <ChevronDown
-            size={14}
-            className={`transition-transform duration-300 ${
-              isOpen ? "rotate-180" : ""
-            }`}
-          />
-        )}
+        {hasSub && <ChevronDown size={14} />}
       </button>
 
       {hasSub && isOpen && (
-        <ul className="absolute left-0 top-full w-72 bg-white shadow-2xl border-t-4 border-primary-light z-[100]">
+        <ul className="absolute left-0 top-full w-72 bg-white shadow-xl border-t-4 border-primary-light z-50">
           {item.subMenus.map((sub, idx) => (
             <li key={idx}>
               <a
                 href={sub.path}
-                className="block px-6 py-3 text-sm text-gray-600 hover:bg-primary-light hover:text-accent-brand transition-all"
+                className="block px-5 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-accent-brand"
               >
                 {sub.name}
               </a>

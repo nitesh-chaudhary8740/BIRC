@@ -5,47 +5,77 @@ import {
   Briefcase,
   FileText,
   Image,
-} from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+} from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const QuickAccessSection = () => {
   const navigate = useNavigate();
 
   const items = [
-    { label: 'NABI Information', icon: Info, link: '/about' },
-    { label: 'Collaborations', icon: Handshake, link: '/collaborations' },
-    { label: 'Achievements', icon: Trophy, link: '/achievements' },
-    { label: 'Career', icon: Briefcase, link: '/career' },
-    { label: 'Tenders', icon: FileText, link: '/tenders' },
-    { label: 'Gallery', icon: Image, link: '/gallery' },
+    { label: "NABI Information", icon: Info, link: "/about" },
+    { label: "Collaborations", icon: Handshake, link: "/collaborations" },
+    { label: "Achievements", icon: Trophy, link: "/achievements" },
+    { label: "Career", icon: Briefcase, link: "/career" },
+    { label: "Tenders", icon: FileText, link: "/tenders" },
+    { label: "Gallery", icon: Image, link: "/gallery" },
   ];
 
   return (
-    <section className="bg-primary-brand py-10">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="bg-primary-brand py-10 md:py-14">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+        <div
+          className="
+            grid
+            grid-cols-2
+            sm:grid-cols-3
+            lg:grid-cols-6
+            gap-4 sm:gap-6
+          "
+        >
           {items.map((item, index) => {
             const Icon = item.icon;
 
             return (
-              <div
+              <button
                 key={index}
                 onClick={() => navigate(item.link)}
-                className="bg-white/10 backdrop-blur-sm
-                           rounded-lg p-6 text-center
-                           hover:bg-white/20 hover:-translate-y-1
-                           transition-all duration-200
-                           cursor-pointer group"
+                className="
+                  group
+                  bg-white/10 backdrop-blur-md
+                  rounded-xl
+                  px-4 py-6
+                  min-h-[8.5rem]
+                  flex flex-col items-center justify-center gap-3
+                  text-center
+                  transition-all duration-200
+                  hover:bg-white/20 hover:-translate-y-1
+                  focus:outline-none focus:ring-2 focus:ring-white/40
+                "
               >
-                <div className="mb-4 flex justify-center text-white group-hover:scale-110 transition-transform">
-                  <Icon size={32} />
-                </div>
+                {/* Icon */}
+                <Icon
+                  size={28}
+                  className="
+                    text-white
+                    transition-transform duration-200
+                    group-hover:scale-110
+                  "
+                />
 
-                <p className="text-white font-medium text-sm tracking-wide uppercase">
+                {/* Label */}
+                <span
+                  className="
+                    text-white
+                    font-medium
+                    leading-snug
+                    text-[clamp(0.75rem,0.85vw,0.9rem)]
+                    break-words
+                  "
+                >
                   {item.label}
-                </p>
-              </div>
+                </span>
+              </button>
             );
           })}
         </div>

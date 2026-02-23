@@ -8,8 +8,8 @@ const HomeTabsSection = () => {
   const [activeTab, setActiveTab] = useState("events");
 
   return (
-    <section className="bg-gray-100 py-12">
-      <div className="container max-w-6xl">
+    <section className="bg-gray-100 py-10">
+  <div className="container max-w-6xl">
 
         {/* Tabs Header */}
         <div className="flex gap-10 border-b border-gray-300 mb-6">

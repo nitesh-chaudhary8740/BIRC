@@ -2,7 +2,7 @@ import { Mail, Phone, User } from 'lucide-react';
 
 const DirectorSection = ({ showMessage = false }) => {
   return (
-    <section className="bg-white py-14 border-b border-gray-100">
+    <section className="bg-white pt-15 border-b border-gray-100">
       <div className="container px-4">
 
         <div className="flex flex-col md:flex-row gap-10 items-start">
