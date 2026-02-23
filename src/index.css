@@ -1,0 +1,274 @@
+/* =========================================================
+   1. IMPORTS (MUST BE AT TOP)
+========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* =========================================================
+   2. TAILWIND V4 THEME CONFIGURATION
+========================================================= */
+@theme {
+  /* Brand Colors */
+  --color-primary-brand: #025d7b;
+  --color-primary-dark: #014a63;
+  --color-primary-light: #e6eff2;
+  --color-accent-brand: #ffab40;
+
+  /* Radius */
+  --radius-gov: 4px;
+
+  /* Font */
+  --font-inter: "Inter", sans-serif;
+}
+
+/* =========================================================
+   3. GLOBAL VARIABLES
+========================================================= */
+:root {
+  --primary-color: #025d7b;
+  --primary-dark: #014a63;
+  --primary-light: #e6eff2;
+  --text-main: #212121;
+  --text-muted: #575757;
+  --bg-pre-header: #f4f7f9;
+  --accessibility-focus: #ffab40;
+  --max-width: 1280px;
+  --border-radius: 4px;
+}
+
+/* =========================================================
+   4. BASE RESET
+========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-inter);
+  color: var(--text-main);
+  line-height: 1.6;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================================================
+   5. ACCESSIBILITY (DBIM 3.0 COMPLIANT)
+========================================================= */
+
+/* Skip to Content */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  z-index: 9999;
+  transition: top 0.2s ease;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid var(--accessibility-focus);
+  outline-offset: 3px;
+}
+
+/* High-Visibility Focus (Government Standard) */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accessibility-focus);
+  outline-offset: 3px;
+}
+
+/* Screen Reader Only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   6. LAYOUT UTILITIES
+========================================================= */
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+/* =========================================================
+   7. UI COMPONENTS
+========================================================= */
+
+/* Modern Card */
+.modern-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 2rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modern-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px -5px rgba(0, 0, 0, 0.1);
+}
+
+/* Primary Button */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+/* =========================================================
+   8. HEADER BRANDING SPACING UTILITY
+   (1:2 Padding Ratio — Y = x, X = 2x)
+========================================================= */
+
+.branding-padding {
+  padding-top: 5%;
+  padding-bottom: 5%;
+  padding-left: 10%;
+  padding-right: 10%;
+}
+
+/* =========================================================
+   9. DROPDOWN ANIMATION
+========================================================= */
+
+@keyframes fadeInSlide {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-dropdown {
+  animation: fadeInSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+/* =========================================================
+   SPOTLIGHT ANIMATIONS (FIXED & DIRECTIONAL)
+========================================================= */
+
+/* ---------- Horizontal ---------- */
+@keyframes spotlight-rtl {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes spotlight-ltr {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.animate-spotlight-rtl {
+  animation: spotlight-rtl 25s linear infinite;
+}
+
+.animate-spotlight-ltr {
+  animation: spotlight-ltr 25s linear infinite;
+}
+
+/* ---------- Vertical (Single Item) ---------- */
+@keyframes spotlight-ttb {
+  0% {
+    transform: translateY(-150%);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(150%);
+    opacity: 0;
+  }
+}
+
+@keyframes spotlight-btt {
+  0% {
+    transform: translateY(150%);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-150%);
+    opacity: 0;
+  }
+}
+
+.animate-spotlight-vertical {
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+.vertical-ttb {
+  animation-name: spotlight-ttb;
+}
+
+.vertical-btt {
+  animation-name: spotlight-btt;
+}
+.glass-btn {
+  @apply p-3 rounded-full bg-white/20 backdrop-blur text-white
+  hover:bg-white/30 transition shadow-lg;
+}
