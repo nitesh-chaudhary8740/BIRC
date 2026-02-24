@@ -3,7 +3,7 @@ import { Facebook, Twitter, Youtube, Linkedin } from 'lucide-react';
 
 const SocialSidebar = () => {
   return (
-    <aside className="fixed right-0 top-1/2 -translate-y-1/2 z-[100] flex flex-col shadow-2xl">
+    <aside className="fixed right-0 bottom-1 -translate-y-1/2 z-[99999] flex flex-col shadow-2xl">
       <a 
         href="#" 
         target="_blank" 
