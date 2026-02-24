@@ -39,15 +39,15 @@ const DirectorSection = ({ showMessage = false }) => {
 
             {/* Actions */}
             <div className="flex flex-wrap gap-8 pt-2">
-              <button className="flex items-center gap-2 text-primary-brand text-sm font-medium hover:opacity-80 transition">
+              <button className="flex items-center gap-2 text-primary-brand text-sm font-medium hover:opacity-80 transition hover:cursor-pointer">
                 <User size={16} /> Profile
               </button>
 
-              <button className="flex items-center gap-2 text-primary-brand text-sm font-medium hover:opacity-80 transition">
+              <button className="flex items-center gap-2 text-primary-brand text-sm font-medium hover:opacity-80 transition hover:cursor-pointer">
                 <Mail size={16} /> Message
               </button>
 
-              <button className="flex items-center gap-2 text-primary-brand text-sm font-medium hover:opacity-80 transition">
+              <button className="flex items-center gap-2 text-primary-brand text-sm font-medium hover:opacity-80 transition hover:cursor-pointer">
                 <Phone size={16} /> Contact
               </button>
             </div>

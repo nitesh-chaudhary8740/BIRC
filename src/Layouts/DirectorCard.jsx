@@ -15,13 +15,13 @@ const DirectorCard = () => {
 
         {/* Actions */}
         <div className="flex gap-4 mb-4">
-          <button className="flex items-center gap-1 text-primary-brand text-sm font-medium hover:underline">
+          <button className="flex items-center gap-1 text-primary-brand text-sm font-medium hover:underline hover:cursor-pointer">
             <User size={16} /> Profile
           </button>
-          <button className="flex items-center gap-1 text-primary-brand text-sm font-medium hover:underline">
+          <button className="flex items-center gap-1 text-primary-brand text-sm font-medium hover:underline hover:cursor-pointer">
             <Mail size={16} /> Message
           </button>
-          <button className="flex items-center gap-1 text-primary-brand text-sm font-medium hover:underline">
+          <button className="flex items-center gap-1 text-primary-brand text-sm font-medium hover:underline hover:cursor-pointer">
             <Phone size={16} /> Contact
           </button>
         </div>

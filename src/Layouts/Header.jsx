@@ -28,7 +28,7 @@ const Header = () => {
             <div className="flex items-center justify-between">
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="p-2 rounded-md hover:bg-white/10"
+                className="p-2 rounded-md hover:bg-white/10 hover:cursor-pointer"
                 aria-label="Open menu"
               >
                 <Menu size={26} />
@@ -135,7 +135,7 @@ const NavItem = ({ item }) => {
       onMouseLeave={() => hasSub && setIsOpen(false)}
     >
       <button
-        className={`flex items-center gap-1 px-2 h-full text-[0.7rem] font-semibold uppercase tracking-widest transition ${
+        className={`flex items-center gap-1 px-2 h-full text-[0.7rem] font-semibold uppercase tracking-widest transition hover:cursor-pointer ${
           isOpen
             ? "text-accent-brand"
             : "text-primary-brand hover:text-accent-brand"
@@ -151,7 +151,7 @@ const NavItem = ({ item }) => {
             <li key={idx}>
               <a
                 href={sub.path}
-                className="block px-5 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-accent-brand"
+                className="block px-5 py-3 text-sm text-gray-700 hover:bg-primary-light hover:text-accent-brand hover:cursor-pointer"
               >
                 {sub.name}
               </a>

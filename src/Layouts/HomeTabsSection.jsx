@@ -16,7 +16,7 @@ const HomeTabsSection = () => {
 
           <button
             onClick={() => setActiveTab("events")}
-            className={`flex items-center gap-2 pb-3 text-sm font-semibold uppercase tracking-wide transition ${
+            className={`flex items-center gap-2 pb-3 text-sm font-semibold uppercase tracking-wide transition hover:cursor-pointer ${
               activeTab === "events"
                 ? "text-accent-brand border-b-2 border-accent-brand"
                 : "text-gray-600 hover:text-primary-brand"
@@ -28,7 +28,7 @@ const HomeTabsSection = () => {
 
           <button
             onClick={() => setActiveTab("news")}
-            className={`flex items-center gap-2 pb-3 text-sm font-semibold uppercase tracking-wide transition ${
+            className={`flex items-center gap-2 pb-3 text-sm font-semibold uppercase tracking-wide transition hover:cursor-pointer ${
               activeTab === "news"
                 ? "text-accent-brand border-b-2 border-accent-brand"
                 : "text-gray-600 hover:text-primary-brand"
