@@ -49,7 +49,7 @@ const GovtLogos = () => {
               <img
                 src={logo.img}
                 alt={logo.name}
-                className="h-16 object-contain grayscale group-hover:grayscale-0 group-hover:scale-110 transition duration-300"
+                className="h-16 object-contain  group-hover:grayscale-0 group-hover:scale-110 transition duration-300"
               />
             </a>
           </SwiperSlide>

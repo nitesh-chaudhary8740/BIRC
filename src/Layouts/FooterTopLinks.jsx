@@ -1,63 +1,83 @@
 import React from "react";
 
-const FooterTopLinks = () => {
-  const links = [
-    "RTI",
-    "Grievance Redressal",
-    "Website Policies",
-    "Institutional Repository",
-    "Sitemap",
-    "Help",
-    "BRIC e-Office",
-    "NABI Email",
-    "Intranet",
-  ];
+const links = [
+  "RTI",
+  "Grievance Redressal",
+  "Website Policies",
+  "Institutional Repository",
+  "Sitemap",
+  "Help",
+  "BRIC e-Office",
+  "NABI Email",
+  "Intranet",
+];
 
+const FooterLinksBar = () => {
   return (
-    // Base container with a slightly darker border at the bottom for separation
-    <div className="bg-[#0E6174] text-gray-100 py-3 font-sans border-b border-[#0a4654]">
-      <div className="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row items-center justify-between gap-4">
-        
-        {/* Navigation Links Section */}
-        <nav 
-          aria-label="Footer Quick Links" 
-          className="flex flex-wrap justify-center lg:justify-start items-center gap-x-3 gap-y-2 text-[13px] md:text-sm"
+    <div className="bg-slate-900 border-b border-slate-800">
+      <div className="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row items-center justify-between gap-4">
+
+        {/* Links */}
+        <nav
+          aria-label="Footer Utility Links"
+          className="flex flex-wrap justify-center lg:justify-start gap-x-4 gap-y-2 text-xs sm:text-sm"
         >
           {links.map((link, index) => (
-            <React.Fragment key={index}>
-              <a
-                href="#"
-                className="hover:text-[#fde047] transition-colors duration-200 whitespace-nowrap outline-none focus:ring-2 focus:ring-[#fde047] rounded-sm px-1"
-              >
-                {link}
-              </a>
-              
-              {/* Divider - Made slightly muted so it doesn't distract from the links */}
-              {index !== links.length - 1 && (
-                <span className="text-[#4793a5] select-none text-xs" aria-hidden="true">
-                  |
-                </span>
-              )}
-            </React.Fragment>
+            <a
+              key={index}
+              href="#"
+              className="
+                text-slate-300
+                hover:text-white
+                transition-colors
+                focus:outline-none focus:ring-2 focus:ring-slate-400 rounded
+              "
+            >
+              {link}
+            </a>
           ))}
         </nav>
 
-        {/* GST Section - Converted into a professional badge/pill */}
-        <div 
-          className="flex items-center bg-[#0b4d5c] px-3 py-1.5 rounded-md text-xs md:text-sm border border-[#16788f] shadow-inner whitespace-nowrap"
-          title="Goods and Services Tax Identification Number"
-        >
-          <span className="text-[#a5d0db] mr-2 font-medium tracking-wide uppercase text-[11px] md:text-xs">
-            GSTIN
-          </span>
-          <span className="font-mono font-semibold text-white tracking-widest">
-            03AABAN0279L1ZM
-          </span>
-        </div>
-
+        {/* GST Badge */}
+        <GSTBadge />
       </div>
     </div>
   );
 };
 
-export default FooterTopLinks;
+export default FooterLinksBar;
+
+/* ---------- GST Badge Component ---------- */
+import { Copy, Check } from "lucide-react";
+import { useState } from "react";
+
+const GSTBadge = () => {
+  const gst = "03AABAN0279L1ZM";
+  const [copied, setCopied] = useState(false);
+
+  const copyGST = async () => {
+    await navigator.clipboard.writeText(gst);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
+  return (
+    <div className="flex items-center gap-2 bg-slate-800 px-3 py-2 rounded-md border border-slate-700">
+      <span className="text-[11px] text-slate-400 tracking-widest uppercase">
+        GSTIN
+      </span>
+
+      <span className="font-mono text-sm text-white">
+        {gst}
+      </span>
+
+      <button
+        onClick={copyGST}
+        aria-label="Copy GST Number"
+        className="text-slate-400 hover:text-white transition"
+      >
+        {copied ? <Check size={16} /> : <Copy size={16} />}
+      </button>
+    </div>
+  );
+};
