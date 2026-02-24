@@ -68,7 +68,7 @@ const NewsTab = () => {
             <div className="col-span-2 text-right">
               <button
                 onClick={() => navigate(item.link)}
-                className="text-primary-brand font-medium hover:underline"
+                className="text-primary-brand font-medium hover:underline hover:cursor-pointer "
               >
                 View →
               </button>
@@ -90,7 +90,7 @@ const NewsTab = () => {
             <div className="text-right">
               <button
                 onClick={() => navigate(item.link)}
-                className="text-primary-brand text-[0.85rem] font-medium hover:underline"
+                className="text-primary-brand text-[0.85rem] font-medium hover:underline hover:cursor-pointer"
               >
                 View →
               </button>

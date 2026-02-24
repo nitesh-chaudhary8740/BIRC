@@ -49,7 +49,7 @@ const QuickAccessSection = () => {
                   flex flex-col items-center justify-center gap-3
                   text-center
                   transition-all duration-200
-                  hover:bg-white/20 hover:-translate-y-1
+                  hover:bg-white/20 hover:-translate-y-1 hover:cursor-pointer
                   focus:outline-none focus:ring-2 focus:ring-white/40
                 "
               >

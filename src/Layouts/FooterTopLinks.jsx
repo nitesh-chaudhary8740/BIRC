@@ -74,7 +74,7 @@ const GSTBadge = () => {
       <button
         onClick={copyGST}
         aria-label="Copy GST Number"
-        className="text-slate-400 hover:text-white transition"
+        className="text-slate-400 hover:text-white transition hover:cursor-pointer"
       >
         {copied ? <Check size={16} /> : <Copy size={16} />}
       </button>
